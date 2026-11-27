@@ -1,0 +1,25 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Dependências Node.js instaladas localmente
+node_modules/
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+!.env.example
+flows_cred.json
+
+# Backup local do fluxo
+.flows.json.backup
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
