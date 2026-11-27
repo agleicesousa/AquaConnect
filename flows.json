@@ -1,0 +1,1693 @@
+[
+    {
+        "id": "c34d42a9839751e9",
+        "type": "tab",
+        "label": "AquaConnect",
+        "disabled": false,
+        "info": "Recebe a telemetria do ESP32, aplica a regra de liga/desliga da bomba, grava as leituras em CSV e alimenta o dashboard."
+    },
+    {
+        "id": "344dad469ea66186",
+        "type": "tab",
+        "label": "teste mqtt",
+        "disabled": false,
+        "info": "Publica uma mensagem em aquaconnect/teste e assina o mesmo tópico, para mostrar ida e volta pelo broker."
+    },
+    {
+        "id": "12393443104759e9",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "Entrada do ESP32",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "04064ab2cb5a706f",
+            "36b9e52d99997306",
+            "42de97b8b3fce6b0",
+            "fa2ffd1522481e97",
+            "2ced9b36edb302a9"
+        ],
+        "x": 44,
+        "y": 59,
+        "w": 602,
+        "h": 182
+    },
+    {
+        "id": "0cd035bf1384e116",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "Regra liga/desliga",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "917fefe1a6f014e9",
+            "e3aa5a4509adf9ca",
+            "ff6ec9146928170b",
+            "6e9b703844d7662f"
+        ],
+        "x": 54,
+        "y": 259,
+        "w": 532,
+        "h": 142
+    },
+    {
+        "id": "4af323944b009427",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "ESP32 parou de mandar dados?",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "824e74e5b14bab10",
+            "b504ec6f654bcb27",
+            "feca32ac0b339470",
+            "6eaa1e6d62be8321"
+        ],
+        "x": 54,
+        "y": 419,
+        "w": 532,
+        "h": 82
+    },
+    {
+        "id": "39cf8da63af2f2ff",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "Modo e comando manual",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "33c12d9cf851c7f6",
+            "7ee8273e032df6a4",
+            "580f66f8cf668f12",
+            "29fe69420367d7d2",
+            "d4da7f02d7f8a028",
+            "79229b9ca58e530e",
+            "9c3b2b5bbee43e48",
+            "397917bbe7a8c5b4",
+            "c7ac7ef38e6a03e5"
+        ],
+        "x": 14,
+        "y": 539,
+        "w": 752,
+        "h": 202
+    },
+    {
+        "id": "6ab388457ceff51c",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "Painel: nível e gráfico",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "8ad9e0161a90a054",
+            "39c32999860aece4",
+            "8eb5658337da907d",
+            "b49b2cfc612b61b2",
+            "80d4542964b1c667",
+            "45f6fcaf329aa61f",
+            "a69098a5f05fbef5"
+        ],
+        "x": 24,
+        "y": 759,
+        "w": 642,
+        "h": 262
+    },
+    {
+        "id": "24f9b10bbddc3a8a",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "Painel: bomba, eventos e topo",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "2f893e0682e894fe",
+            "7b9125eade00b5fe",
+            "c84f8e4b3d4efc76",
+            "d3162db01ab60e1e",
+            "8d823bf8f85b093d",
+            "125c351e59438dea",
+            "579db6be636bb07b",
+            "28efb3637aa625be",
+            "626426cfe61ac3fc",
+            "b86ff4bc775af40b"
+        ],
+        "x": 54,
+        "y": 1049,
+        "w": 722,
+        "h": 272
+    },
+    {
+        "id": "51ad917362f4abde",
+        "type": "group",
+        "z": "c34d42a9839751e9",
+        "name": "Gravação em CSV",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "81534c0970d112df",
+            "0aa2cbb6db7fadab",
+            "c718780baaa38d6c",
+            "6854d2adda464ea0",
+            "33e530cdf535b05d",
+            "5c820e9299e43fa2",
+            "609059e7775e7643"
+        ],
+        "x": 54,
+        "y": 1359,
+        "w": 712,
+        "h": 182
+    },
+    {
+        "id": "b15b421d9cf8163d",
+        "type": "mqtt-broker",
+        "name": "HiveMQ público",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ec731fbab74dc7ab",
+        "type": "ui-base",
+        "name": "AquaConnect",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "c25b83cde65f32dd",
+        "type": "ui-theme",
+        "name": "AquaConnect",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#1c5cab",
+            "bgPage": "#e8edf2",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d3dbe3"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "6px",
+            "widgetGap": "10px"
+        }
+    },
+    {
+        "id": "45ac2a4a62a7ba6e",
+        "type": "ui-page",
+        "name": "Reservatório",
+        "ui": "ec731fbab74dc7ab",
+        "path": "/reservatorio",
+        "icon": "water",
+        "layout": "grid",
+        "theme": "c25b83cde65f32dd",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "900",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "5ccb0ed150370943",
+        "type": "ui-page",
+        "name": "Registro",
+        "ui": "ec731fbab74dc7ab",
+        "path": "/registro",
+        "icon": "table",
+        "layout": "grid",
+        "theme": "c25b83cde65f32dd",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "900",
+                "cols": "12"
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6b6ff70938a9cb81",
+        "type": "ui-group",
+        "name": "Nível agora",
+        "page": "45ac2a4a62a7ba6e",
+        "width": "4",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "aq-tanque",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "fb1020cd20f175e2",
+        "type": "ui-group",
+        "name": "Nível nas últimas 2 horas",
+        "page": "45ac2a4a62a7ba6e",
+        "width": "8",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "aq-grafico",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "432e12028868a8ac",
+        "type": "ui-group",
+        "name": "Bomba",
+        "page": "45ac2a4a62a7ba6e",
+        "width": "4",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "aq-bomba",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "7c88ab4b89e92d1f",
+        "type": "ui-group",
+        "name": "Eventos",
+        "page": "45ac2a4a62a7ba6e",
+        "width": "4",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "aq-eventos",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "e41f6f121a1418ad",
+        "type": "ui-group",
+        "name": "Leituras gravadas",
+        "page": "45ac2a4a62a7ba6e",
+        "width": "4",
+        "height": "1",
+        "order": 5,
+        "showTitle": true,
+        "className": "aq-leituras",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "75b28182bf12352f",
+        "type": "ui-group",
+        "name": "Últimas 20 leituras",
+        "page": "5ccb0ed150370943",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "aq-registro",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "4bbfaff0bf7a8d27",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.1"
+        }
+    },
+    {
+        "id": "a065e04f62420f2d",
+        "type": "comment",
+        "z": "c34d42a9839751e9",
+        "name": "AquaConnect - reservatório",
+        "info": "Telemetria chega em `aquaconnect/reservatorio/telemetria` a cada 3 s.\nComando da bomba sai em `aquaconnect/reservatorio/bomba/comando` (ON/OFF).\n\nPainel: http://localhost:1880/dashboard\n\nO CSV fica na pasta do usuário, em `aquaconnect/registro_reservatorio.csv`.",
+        "x": 170,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "04064ab2cb5a706f",
+        "type": "mqtt in",
+        "z": "c34d42a9839751e9",
+        "g": "12393443104759e9",
+        "name": "telemetria",
+        "topic": "aquaconnect/reservatorio/telemetria",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "b15b421d9cf8163d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "36b9e52d99997306",
+                "2ced9b36edb302a9"
+            ]
+        ]
+    },
+    {
+        "id": "2ced9b36edb302a9",
+        "type": "debug",
+        "z": "c34d42a9839751e9",
+        "g": "12393443104759e9",
+        "name": "bruto",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 310,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "36b9e52d99997306",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "12393443104759e9",
+        "name": "valida",
+        "func": "// descarta o que não veio do ESP32 do reservatório ou veio fora do formato\nconst p = msg.payload;\nconst ok = p && typeof p === \"object\"\n    && p.id_dispositivo === \"ESP32_AQUACONNECT_01\"\n    && typeof p.nivel_percentual === \"number\"\n    && p.nivel_percentual >= 0 && p.nivel_percentual <= 100\n    && typeof p.volume_litros === \"number\"\n    && (p.status_bomba === \"ON\" || p.status_bomba === \"OFF\");\n\nif (!ok) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"descartou às \" + new Date().toLocaleTimeString(\"pt-BR\") });\n    return [null, msg];\n}\n\n// o relógio do ESP32 no Wokwi começa em 01/01/2000, então a hora vale a da chegada\nconst agora = new Date();\nconst fuso = { timeZone: \"America/Fortaleza\" };\np.data = agora.toLocaleDateString(\"pt-BR\", fuso);\np.hora = agora.toLocaleTimeString(\"pt-BR\", fuso);\nreturn [msg, null];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 120,
+        "wires": [
+            [
+                "42de97b8b3fce6b0"
+            ],
+            [
+                "fa2ffd1522481e97"
+            ]
+        ],
+        "outputLabels": [
+            "leitura ok",
+            "descartada"
+        ]
+    },
+    {
+        "id": "fa2ffd1522481e97",
+        "type": "debug",
+        "z": "c34d42a9839751e9",
+        "g": "12393443104759e9",
+        "name": "descartadas",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "42de97b8b3fce6b0",
+        "type": "link out",
+        "z": "c34d42a9839751e9",
+        "g": "12393443104759e9",
+        "name": "leitura",
+        "mode": "link",
+        "links": [
+            "917fefe1a6f014e9",
+            "824e74e5b14bab10",
+            "8ad9e0161a90a054",
+            "2f893e0682e894fe",
+            "81534c0970d112df"
+        ],
+        "x": 475,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "917fefe1a6f014e9",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "0cd035bf1384e116",
+        "name": "leitura",
+        "links": [
+            "42de97b8b3fce6b0"
+        ],
+        "x": 95,
+        "y": 320,
+        "wires": [
+            [
+                "e3aa5a4509adf9ca"
+            ]
+        ]
+    },
+    {
+        "id": "e3aa5a4509adf9ca",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "0cd035bf1384e116",
+        "name": "regra 20/95",
+        "func": "const LIGA = 20;\nconst DESLIGA = 95;\n\nif (flow.get(\"modo\") === \"MANUAL\") return null;\n\nconst nivel = msg.payload.nivel_percentual;\nconst bomba = msg.payload.status_bomba;\nlet cmd = null;\nif (nivel < LIGA && bomba === \"OFF\") cmd = \"ON\";\nif (nivel >= DESLIGA && bomba === \"ON\") cmd = \"OFF\";\nif (!cmd) return null;\n\n// o status_bomba só muda na leitura seguinte, então segura o mesmo comando por 10 s\nconst ultimo = context.get(\"ultimo\") || {};\nif (ultimo.cmd === cmd && Date.now() - ultimo.t < 10000) return null;\ncontext.set(\"ultimo\", { cmd: cmd, t: Date.now() });\n\nconst pct = String(nivel).replace(\".\", \",\");\nnode.status({ text: cmd + \" com nível em \" + pct + \"%\" });\nreturn [\n    { payload: cmd },\n    { payload: (cmd === \"ON\" ? \"regra mandou ligar com \" : \"regra mandou desligar com \") + pct + \"%\", tipo: \"regra\" }\n];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 320,
+        "wires": [
+            [
+                "ff6ec9146928170b"
+            ],
+            [
+                "6e9b703844d7662f"
+            ]
+        ],
+        "outputLabels": [
+            "comando",
+            "evento"
+        ]
+    },
+    {
+        "id": "ff6ec9146928170b",
+        "type": "mqtt out",
+        "z": "c34d42a9839751e9",
+        "g": "0cd035bf1384e116",
+        "name": "comando bomba",
+        "topic": "aquaconnect/reservatorio/bomba/comando",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b15b421d9cf8163d",
+        "x": 470,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "6e9b703844d7662f",
+        "type": "link out",
+        "z": "c34d42a9839751e9",
+        "g": "0cd035bf1384e116",
+        "name": "evento",
+        "mode": "link",
+        "links": [
+            "28efb3637aa625be"
+        ],
+        "x": 415,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "824e74e5b14bab10",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "4af323944b009427",
+        "name": "leitura",
+        "links": [
+            "42de97b8b3fce6b0"
+        ],
+        "x": 95,
+        "y": 460,
+        "wires": [
+            [
+                "b504ec6f654bcb27"
+            ]
+        ]
+    },
+    {
+        "id": "b504ec6f654bcb27",
+        "type": "trigger",
+        "z": "c34d42a9839751e9",
+        "g": "4af323944b009427",
+        "name": "15 s sem dados",
+        "op1": "online",
+        "op2": "offline",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "15",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 230,
+        "y": 460,
+        "wires": [
+            [
+                "feca32ac0b339470"
+            ]
+        ]
+    },
+    {
+        "id": "feca32ac0b339470",
+        "type": "change",
+        "z": "c34d42a9839751e9",
+        "g": "4af323944b009427",
+        "name": "topic = conexao",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "conexao",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 410,
+        "y": 460,
+        "wires": [
+            [
+                "6eaa1e6d62be8321"
+            ]
+        ]
+    },
+    {
+        "id": "6eaa1e6d62be8321",
+        "type": "link out",
+        "z": "c34d42a9839751e9",
+        "g": "4af323944b009427",
+        "name": "estado",
+        "mode": "link",
+        "links": [
+            "7b9125eade00b5fe"
+        ],
+        "x": 545,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "33c12d9cf851c7f6",
+        "type": "inject",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "começa em AUTO",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "modo",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "x": 150,
+        "y": 580,
+        "wires": [
+            [
+                "7ee8273e032df6a4"
+            ]
+        ]
+    },
+    {
+        "id": "7ee8273e032df6a4",
+        "type": "ui-button-group",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "modo",
+        "group": "432e12028868a8ac",
+        "order": 2,
+        "width": 4,
+        "height": 1,
+        "label": "",
+        "className": "aq-modo",
+        "rounded": false,
+        "useThemeColors": false,
+        "passthru": true,
+        "options": [
+            {
+                "label": "Automático",
+                "icon": "",
+                "value": "AUTO",
+                "valueType": "str",
+                "color": "#1c5cab"
+            },
+            {
+                "label": "Manual",
+                "icon": "",
+                "value": "MANUAL",
+                "valueType": "str",
+                "color": "#fab219"
+            }
+        ],
+        "topic": "modo",
+        "topicType": "str",
+        "x": 330,
+        "y": 580,
+        "wires": [
+            [
+                "580f66f8cf668f12"
+            ]
+        ]
+    },
+    {
+        "id": "580f66f8cf668f12",
+        "type": "link out",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "estado",
+        "mode": "link",
+        "links": [
+            "7b9125eade00b5fe"
+        ],
+        "x": 455,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "29fe69420367d7d2",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "botões",
+        "links": [
+            "579db6be636bb07b"
+        ],
+        "x": 95,
+        "y": 660,
+        "wires": [
+            [
+                "d4da7f02d7f8a028",
+                "79229b9ca58e530e"
+            ]
+        ]
+    },
+    {
+        "id": "d4da7f02d7f8a028",
+        "type": "ui-button",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "group": "432e12028868a8ac",
+        "name": "ligar",
+        "label": "Ligar",
+        "order": 4,
+        "width": 2,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "aq-ligar",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "manual",
+        "topicType": "str",
+        "buttonColor": "#1c5cab",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 230,
+        "y": 640,
+        "wires": [
+            [
+                "9c3b2b5bbee43e48"
+            ]
+        ]
+    },
+    {
+        "id": "79229b9ca58e530e",
+        "type": "ui-button",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "group": "432e12028868a8ac",
+        "name": "desligar",
+        "label": "Desligar",
+        "order": 5,
+        "width": 2,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "aq-desligar",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "manual",
+        "topicType": "str",
+        "buttonColor": "#ffffff",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 240,
+        "y": 680,
+        "wires": [
+            [
+                "9c3b2b5bbee43e48"
+            ]
+        ]
+    },
+    {
+        "id": "9c3b2b5bbee43e48",
+        "type": "switch",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "está em manual?",
+        "property": "modo",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "MANUAL",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 410,
+        "y": 660,
+        "wires": [
+            [
+                "397917bbe7a8c5b4",
+                "c7ac7ef38e6a03e5"
+            ]
+        ]
+    },
+    {
+        "id": "397917bbe7a8c5b4",
+        "type": "mqtt out",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "comando bomba",
+        "topic": "aquaconnect/reservatorio/bomba/comando",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b15b421d9cf8163d",
+        "x": 650,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "c7ac7ef38e6a03e5",
+        "type": "link out",
+        "z": "c34d42a9839751e9",
+        "g": "39cf8da63af2f2ff",
+        "name": "evento",
+        "mode": "link",
+        "links": [
+            "28efb3637aa625be"
+        ],
+        "x": 555,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "8ad9e0161a90a054",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "name": "leitura",
+        "links": [
+            "42de97b8b3fce6b0"
+        ],
+        "x": 95,
+        "y": 840,
+        "wires": [
+            [
+                "39c32999860aece4",
+                "8eb5658337da907d",
+                "b49b2cfc612b61b2"
+            ]
+        ]
+    },
+    {
+        "id": "39c32999860aece4",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "group": "6b6ff70938a9cb81",
+        "page": "",
+        "ui": "",
+        "name": "reservatório",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"tq\">\n    <div class=\"tq-num\">\n      <div v-if=\"tem\" class=\"tq-pct\">{{ txt }}<span>%</span></div>\n      <div v-else class=\"tq-sem\">Sem leitura ainda</div>\n      <div v-if=\"tem\" class=\"tq-lado\">\n        <div v-if=\"baixo\" class=\"tq-alerta\"><v-icon icon=\"mdi-alert\" size=\"16\"></v-icon><span>nível baixo</span></div>\n        <div class=\"tq-vol\">{{ vol }} litros</div>\n        <div class=\"tq-cap\">de 10.000</div>\n      </div>\n    </div>\n    <div class=\"tq-caixa\" role=\"img\" :aria-label=\"tem ? 'Reservatório com ' + txt + ' por cento' : 'Reservatório sem leitura'\">\n      <div class=\"tq-agua\" :style=\"{ height: n + '%' }\"></div>\n      <div class=\"tq-marca alta\" style=\"bottom: 95%\"><span>desliga em 95%</span></div>\n      <div class=\"tq-marca baixa\" style=\"bottom: 20%\"><span>liga abaixo de 20%</span></div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    tem () { return typeof this.msg?.payload?.nivel_percentual === 'number' },\n    n () { return this.tem ? Math.min(100, Math.max(0, this.msg.payload.nivel_percentual)) : 0 },\n    txt () { return this.n.toFixed(1).replace('.', ',') },\n    vol () { return this.tem ? this.msg.payload.volume_litros.toLocaleString('pt-BR') : '' },\n    baixo () { return this.tem && this.n < 20 }\n  }\n}\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 290,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8eb5658337da907d",
+        "type": "change",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "name": "só o nível",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.nivel_percentual",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "nível",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 280,
+        "y": 860,
+        "wires": [
+            [
+                "a69098a5f05fbef5"
+            ]
+        ]
+    },
+    {
+        "id": "b49b2cfc612b61b2",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "name": "faixas de bomba ligada",
+        "func": "// pinta no gráfico os períodos em que a bomba esteve ligada\nconst MAX = 12;\nconst faixas = context.get(\"faixas\") || [];   // [início, fim]; fim null = ainda ligada\nconst ligada = msg.payload.status_bomba === \"ON\";\nconst aberta = faixas.length > 0 && faixas[faixas.length - 1][1] === null;\n\nif (ligada && !aberta) faixas.push([Date.now(), null]);\nelse if (!ligada && aberta) faixas[faixas.length - 1][1] = Date.now();\nelse return null;\n\nwhile (faixas.length > MAX) faixas.shift();\ncontext.set(\"faixas\", faixas);\n\n// o ui-chart junta as opções por posição, então a lista vai sempre com MAX itens\nconst data = [];\nfor (let i = 0; i < MAX; i++) {\n    const f = faixas[i];\n    if (f) data.push([{ xAxis: f[0] }, { xAxis: f[1] === null ? \"max\" : f[1] }]);\n    else data.push([{ xAxis: 0 }, { xAxis: 0 }]);\n}\nreturn { ui_update: { chartOptions: { series: [{ name: \"nível\", markArea: { data: data } }] } } };\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 920,
+        "wires": [
+            [
+                "a69098a5f05fbef5"
+            ]
+        ]
+    },
+    {
+        "id": "80d4542964b1c667",
+        "type": "inject",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "name": "ao iniciar",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 980,
+        "wires": [
+            [
+                "45f6fcaf329aa61f"
+            ]
+        ]
+    },
+    {
+        "id": "45f6fcaf329aa61f",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "name": "aparência do gráfico",
+        "func": "// opções do ECharts que o nó ui-chart não oferece na tela de edição\nconst TINTA = \"#51606e\";\nconst FONTE = 'Barlow, \"Segoe UI\", sans-serif';\nconst AZUL = \"#2a78d6\";\n\nconst limites = {\n    silent: true,\n    symbol: \"none\",\n    lineStyle: { type: [6, 4], width: 1, color: \"#6b7a88\" },\n    // rótulo do lado de fora, para a linha do nível nunca passar por cima dele\n    label: { position: \"end\", distance: 8, formatter: \"{b}\", color: TINTA, fontFamily: FONTE, fontSize: 12.5 },\n    data: [\n        { yAxis: 95, name: \"95% desliga\" },\n        { yAxis: 20, name: \"20% liga\" }\n    ]\n};\n\nreturn {\n    ui_update: {\n        chartOptions: {\n            textStyle: { fontFamily: FONTE },\n            grid: { left: 6, right: 92, top: 26, bottom: 10, containLabel: true },\n            xAxis: {\n                axisLine: { lineStyle: { color: \"#c4ced8\" } },\n                axisTick: { show: false },\n                axisLabel: { color: TINTA, fontSize: 12.5, formatter: \"{HH}:{mm}:{ss}\" },\n                splitLine: { show: false }\n            },\n            yAxis: {\n                min: 0, max: 100, interval: 20,\n                axisLine: { show: false },\n                axisLabel: { color: TINTA, fontSize: 12.5, formatter: \"{value}%\" },\n                splitLine: { lineStyle: { color: \"#e6ebf0\" } }\n            },\n            series: [{\n                name: \"nível\",\n                type: \"line\",\n                showSymbol: false,\n                lineStyle: { width: 2, color: AZUL },\n                itemStyle: { color: AZUL },\n                markLine: limites,\n                markArea: { silent: true, itemStyle: { color: \"rgba(12, 163, 12, 0.13)\" }, data: [] }\n            }],\n            // legenda da faixa verde, no canto de cima\n            graphic: [{\n                type: \"group\", right: 92, top: 0,\n                children: [\n                    { type: \"rect\", shape: { x: 0, y: 2, width: 16, height: 11 }, style: { fill: \"rgba(12, 163, 12, 0.25)\" } },\n                    { type: \"text\", style: { x: 23, y: 1, text: \"bomba ligada\", fill: TINTA, font: \"13px \" + FONTE } }\n                ]\n            }]\n        }\n    }\n};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 980,
+        "wires": [
+            [
+                "a69098a5f05fbef5"
+            ]
+        ]
+    },
+    {
+        "id": "a69098a5f05fbef5",
+        "type": "ui-chart",
+        "z": "c34d42a9839751e9",
+        "g": "6ab388457ceff51c",
+        "group": "fb1020cd20f175e2",
+        "name": "últimas 2 h",
+        "label": "",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 2,
+        "showLegend": false,
+        "removeOlder": "2",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#2a78d6",
+            "#eb6834",
+            "#1baf7a",
+            "#eda100",
+            "#e87ba4",
+            "#008300",
+            "#6250d6",
+            "#e34948",
+            "#898781"
+        ],
+        "textColor": [
+            "#51606e"
+        ],
+        "textColorDefault": false,
+        "gridColor": [
+            "#e6ebf0"
+        ],
+        "gridColorDefault": false,
+        "width": 8,
+        "height": 4,
+        "className": "",
+        "interpolation": "linear",
+        "x": 570,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2f893e0682e894fe",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "name": "leitura",
+        "links": [
+            "42de97b8b3fce6b0"
+        ],
+        "x": 95,
+        "y": 1100,
+        "wires": [
+            [
+                "c84f8e4b3d4efc76"
+            ]
+        ]
+    },
+    {
+        "id": "7b9125eade00b5fe",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "name": "estado",
+        "links": [
+            "6eaa1e6d62be8321",
+            "580f66f8cf668f12"
+        ],
+        "x": 95,
+        "y": 1160,
+        "wires": [
+            [
+                "c84f8e4b3d4efc76"
+            ]
+        ]
+    },
+    {
+        "id": "c84f8e4b3d4efc76",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "name": "estado",
+        "func": "// junta o que o painel mostra sobre bomba, modo e conexão, e gera um evento quando algo muda\nconst e = flow.get(\"estado\") || { bomba: null, desde: null, modo: \"AUTO\", conexao: null, hora: null };\nconst eventos = [];\nlet botoes = null;\n\nif (msg.topic === \"modo\") {\n    if (msg.payload !== e.modo) {\n        eventos.push({ payload: msg.payload === \"MANUAL\" ? \"passou para o modo manual\" : \"voltou para o automático\", tipo: \"modo\" });\n    }\n    e.modo = msg.payload;\n    flow.set(\"modo\", e.modo);\n    botoes = { enabled: e.modo === \"MANUAL\" };\n} else if (msg.topic === \"conexao\") {\n    if (msg.payload === \"offline\") eventos.push({ payload: \"ESP32 parou de enviar dados\", tipo: \"falha\" });\n    if (msg.payload === \"online\" && e.conexao === \"offline\") eventos.push({ payload: \"ESP32 voltou a enviar dados\", tipo: \"ok\" });\n    e.conexao = msg.payload;\n} else {\n    const b = msg.payload.status_bomba;\n    if (b !== e.bomba) {\n        if (e.bomba !== null) {\n            eventos.push({ payload: b === \"ON\" ? \"ESP32 confirmou: ligada\" : \"ESP32 confirmou: desligada\", tipo: \"esp32\" });\n        }\n        e.desde = msg.payload.hora;\n    }\n    e.bomba = b;\n    e.hora = msg.payload.hora;\n}\n\nflow.set(\"estado\", e);\nreturn [{ payload: e }, eventos, botoes];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 1130,
+        "wires": [
+            [
+                "d3162db01ab60e1e",
+                "8d823bf8f85b093d",
+                "125c351e59438dea"
+            ],
+            [
+                "626426cfe61ac3fc"
+            ],
+            [
+                "579db6be636bb07b"
+            ]
+        ],
+        "outputLabels": [
+            "quadro",
+            "eventos",
+            "botões"
+        ]
+    },
+    {
+        "id": "d3162db01ab60e1e",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "group": "432e12028868a8ac",
+        "page": "",
+        "ui": "",
+        "name": "estado da bomba",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"bb\">\n    <span class=\"bb-luz\" :class=\"{ ligada: e.bomba === 'ON' }\"></span>\n    <div>\n      <div class=\"bb-estado\">{{ nome }}</div>\n      <div class=\"bb-desde\">{{ e.desde ? 'desde ' + e.desde : 'esperando a primeira leitura' }}</div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    e () { return this.msg?.payload || {} },\n    nome () {\n      if (this.e.bomba === 'ON') return 'Ligada'\n      if (this.e.bomba === 'OFF') return 'Desligada'\n      return 'Sem leitura'\n    }\n  }\n}\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 490,
+        "y": 1090,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8d823bf8f85b093d",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "group": "432e12028868a8ac",
+        "page": "",
+        "ui": "",
+        "name": "quem comanda",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <p class=\"bb-dica\">{{ manual ? 'No manual a regra não age. Quem liga e desliga é você.' : 'A regra liga abaixo de 20% e desliga em 95%.' }}</p>\n</template>\n\n<script>\nexport default {\n  computed: {\n    manual () { return this.msg?.payload?.modo === 'MANUAL' }\n  }\n}\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 480,
+        "y": 1130,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "125c351e59438dea",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "group": "",
+        "page": "",
+        "ui": "ec731fbab74dc7ab",
+        "name": "conexão no topo",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <Teleport v-if=\"pronto\" to=\"#app-bar-title\">\n    <span class=\"tp-projeto\">AquaConnect</span>\n  </Teleport>\n  <Teleport v-if=\"pronto\" to=\"#app-bar-actions\">\n    <div class=\"tp\" :class=\"e.conexao || 'esperando'\">\n      <span class=\"tp-ponto\"></span>\n      <span class=\"tp-longo\">{{ texto }}</span>\n      <span class=\"tp-curto\">{{ curto }}</span>\n      <span v-if=\"e.hora\" class=\"tp-hora\">última leitura às {{ e.hora }}</span>\n    </div>\n  </Teleport>\n</template>\n\n<script>\nexport default {\n  data () { return { pronto: false } },\n  mounted () { this.pronto = true },\n  computed: {\n    e () { return this.msg?.payload || {} },\n    texto () {\n      if (this.e.conexao === 'offline') return 'ESP32 sem enviar dados há mais de 15 s'\n      if (this.e.conexao === 'online') return 'ESP32 enviando dados'\n      return 'Esperando o ESP32'\n    },\n    curto () {\n      if (this.e.conexao === 'offline') return 'ESP32 sem dados'\n      if (this.e.conexao === 'online') return 'ESP32 online'\n      return 'Esperando'\n    }\n  }\n}\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "widget:ui",
+        "className": "",
+        "x": 490,
+        "y": 1170,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "579db6be636bb07b",
+        "type": "link out",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "name": "botões",
+        "mode": "link",
+        "links": [
+            "29fe69420367d7d2"
+        ],
+        "x": 415,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "28efb3637aa625be",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "name": "evento",
+        "links": [
+            "6e9b703844d7662f",
+            "c7ac7ef38e6a03e5"
+        ],
+        "x": 95,
+        "y": 1280,
+        "wires": [
+            [
+                "626426cfe61ac3fc"
+            ]
+        ]
+    },
+    {
+        "id": "626426cfe61ac3fc",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "name": "eventos",
+        "func": "let texto = msg.payload;\nlet tipo = msg.tipo || \"info\";\nif (msg.topic === \"manual\") {\n    texto = msg.payload === \"ON\" ? \"comando manual: ligar\" : \"comando manual: desligar\";\n    tipo = \"manual\";\n}\n\nconst lista = flow.get(\"eventos\") || [];\nlista.unshift({\n    hora: new Date().toLocaleTimeString(\"pt-BR\", { timeZone: \"America/Fortaleza\" }),\n    texto: texto,\n    tipo: tipo\n});\nif (lista.length > 40) lista.length = 40;\nflow.set(\"eventos\", lista);\nreturn { payload: lista };\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 1280,
+        "wires": [
+            [
+                "b86ff4bc775af40b"
+            ]
+        ]
+    },
+    {
+        "id": "b86ff4bc775af40b",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "g": "24f9b10bbddc3a8a",
+        "group": "7c88ab4b89e92d1f",
+        "page": "",
+        "ui": "",
+        "name": "lista de eventos",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <ul class=\"ev\">\n    <li v-if=\"!lista.length\" class=\"ev-vazio\">Nada por enquanto. Os comandos da regra e os manuais aparecem aqui.</li>\n    <li v-for=\"(x, i) in lista\" :key=\"i\" :class=\"'ev-' + x.tipo\">\n      <time>{{ x.hora }}</time>\n      <span class=\"ev-marca\"></span>\n      <span class=\"ev-texto\">{{ x.texto }}</span>\n    </li>\n  </ul>\n</template>\n\n<script>\nexport default {\n  computed: {\n    lista () { return Array.isArray(this.msg?.payload) ? this.msg.payload : [] }\n  }\n}\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 670,
+        "y": 1280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "51f9354da77208a9",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "group": "",
+        "page": "",
+        "ui": "ec731fbab74dc7ab",
+        "name": "estilo do painel",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "@import url(\"https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap\");\n\n:root {\n    --aq-tinta: #14283a;\n    --aq-tinta-2: #51606e;\n    --aq-fio: #d3dbe3;\n    --aq-fio-claro: #e9eef2;\n    --aq-azul: #1c5cab;\n    --aq-azul-caixa: #184f95;\n    --aq-azul-fundo: #0d366b;\n    --aq-agua: #2a78d6;\n    --aq-verde: #0ca30c;\n    --aq-ambar: #fab219;\n    --aq-vermelho: #d03b3b;\n    --aq-fonte: Barlow, \"Segoe UI\", system-ui, sans-serif;\n}\n\n.v-application,\n.v-application .v-card-title,\n.v-application .v-btn,\n.v-application .v-toolbar-title {\n    font-family: var(--aq-fonte);\n    color: var(--aq-tinta);\n}\n\n/* topo */\n.v-application .v-app-bar.v-toolbar {\n    box-shadow: none !important;\n    border-bottom: 1px solid var(--aq-fio);\n}\n.v-application .v-toolbar-title { font-size: 19px; font-weight: 400; }\n.v-toolbar-title__placeholder { display: flex; align-items: baseline; justify-content: flex-start; gap: 10px; }\n#app-bar-title { order: -1; flex: 0 0 auto; width: auto; }\n.tp-projeto { font-weight: 600; color: var(--aq-azul); }\n#app-bar-actions { padding-right: 16px; }\n.tp { display: flex; align-items: center; gap: 8px; font-size: 14.5px; padding: 5px 10px; border-radius: 4px; }\n.tp-ponto { width: 10px; height: 10px; border-radius: 50%; background: #9aa7b3; }\n.tp.online .tp-ponto { background: var(--aq-verde); }\n.tp.offline { background: var(--aq-vermelho); color: #fff; font-weight: 500; }\n.tp.offline .tp-ponto { background: #fff; border-radius: 0; }\n.tp-hora { margin-left: 10px; color: var(--aq-tinta-2); font-variant-numeric: tabular-nums; }\n.tp.offline .tp-hora { color: #fff; }\n.tp-curto { display: none; }\n@media (max-width: 700px) {\n    .tp-longo, .tp-hora { display: none; }\n    .tp-curto { display: inline; }\n}\n\n/* cartões: quem está na mesma linha fica com a mesma altura */\n.nrdb-ui-group > .v-card {\n    height: 100%;\n    display: flex;\n    flex-direction: column;\n}\n.nrdb-ui-group > .v-card > .v-card-item { padding: 14px 16px 8px; flex: none; }\n.nrdb-ui-group > .v-card > .v-card-text { padding: 0 16px 16px; flex: 1 1 auto; color: var(--aq-tinta); }\n.nrdb-ui-group .v-card-title { font-size: 16px; font-weight: 600; line-height: 1.3; }\n\n/* abaixo de 900 px os cartões empilham, um por linha */\n@media (max-width: 899px) {\n    .nrdb-layout--grid > .nrdb-ui-group { grid-column: 1 / -1 !important; }\n}\n\n/* em tela mais alta o gráfico cresce, e o reservatório acompanha */\n.aq-grafico { --widget-row-height: clamp(48px, calc(12.5vh - 33px), 84px); }\n\n/* reservatório: o cartão é o próprio tanque */\n.aq-tanque > .v-card {\n    background: var(--aq-azul-caixa) !important;\n    border-color: var(--aq-azul-caixa) !important;\n    overflow: hidden;\n}\n.aq-tanque .v-card-title { color: #fff; }\n.aq-tanque > .v-card > .v-card-text { padding: 0; display: flex; }\n.aq-tanque .nrdb-layout-group--grid { flex: 1; }\n.aq-tanque .nrdb-ui-widget { height: 100%; }\n.tq { display: flex; flex-direction: column; height: 100%; color: #fff; }\n.tq-num { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 88px; padding: 2px 16px 16px; }\n.tq-pct { font-size: clamp(46px, 5.2vw, 68px); font-weight: 600; line-height: 0.82; letter-spacing: -0.01em; }\n.tq-pct span { font-size: 30px; font-weight: 500; margin-left: 6px; }\n.tq-sem { font-size: 24px; font-weight: 500; line-height: 1.2; }\n.tq-lado { text-align: right; font-size: 15px; line-height: 1.3; }\n.tq-vol { font-weight: 500; }\n.tq-cap { opacity: 0.85; }\n.tq-alerta { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; padding: 1px 8px 1px 6px; border-radius: 3px; background: var(--aq-ambar); color: #14283a; font-weight: 600; font-size: 14px; }\n.tq-caixa { position: relative; flex: 1; min-height: 140px; background: var(--aq-azul-fundo); }\n.tq-agua { position: absolute; left: 0; right: 0; bottom: 0; background: var(--aq-agua); box-shadow: 0 -2px 0 #9ec5f4; transition: height 0.8s ease; }\n.tq-marca { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255, 255, 255, 0.7); }\n.tq-marca span { position: absolute; right: 14px; font-size: 13px; font-weight: 500; }\n.tq-marca.alta span { top: 3px; }\n.tq-marca.baixa span { bottom: 3px; }\n@media (prefers-reduced-motion: reduce) {\n    .tq-agua { transition: none; }\n}\n\n/* bomba: o seletor de modo e os dois botões dividem a largura nas mesmas metades */\n.aq-bomba { --widget-row-height: 40px; }\n.aq-bomba > .v-card > .v-card-text { display: flex; }\n/* sem isto o painel reserva 40 px para cada bloco de texto e o espaçamento fica desigual */\n.aq-bomba .nrdb-layout-group--grid { flex: 1; grid-auto-rows: min-content !important; align-content: space-between; }\n.aq-bomba .nrdb-ui-template { min-height: 0; grid-auto-rows: min-content !important; }\n.bb { display: flex; align-items: center; gap: 14px; padding: 0 0 4px 4px; }\n.bb-luz { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8794a1; }\n.bb-luz.ligada { background: var(--aq-verde); border-color: var(--aq-verde); box-shadow: 0 0 0 5px rgba(12, 163, 12, 0.18); }\n.bb-estado { font-size: 27px; font-weight: 600; line-height: 1.1; }\n.bb-desde { font-size: 14px; color: var(--aq-tinta-2); font-variant-numeric: tabular-nums; }\n.bb-dica { margin: 0; font-size: 14px; line-height: 1.35; color: var(--aq-tinta-2); }\n.aq-modo .v-btn-group { width: 100%; height: 40px; border: 1px solid #8794a1; border-radius: 4px; }\n.aq-modo .v-btn-group .v-btn { flex: 1 1 0; height: 100% !important; }\n.aq-bomba .v-btn { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; box-shadow: none; }\n.aq-bomba .nrdb-ui-button .v-btn { height: 40px; border-radius: 4px; font-weight: 600; }\n.aq-desligar .v-btn { border: 1px solid #8794a1; }\n.aq-bomba .nrdb-ui-button .v-btn--disabled { background: #eef1f4 !important; color: #8d99a5 !important; border-color: transparent; opacity: 1; }\n.aq-bomba .nrdb-ui-button .v-btn--disabled .v-btn__overlay { display: none; }\n\n/* eventos: a lista rola dentro do cartão, sem esticar a linha */\n.aq-eventos > .v-card > .v-card-text { display: flex; min-height: 180px; }\n.aq-eventos .nrdb-layout-group--grid { flex: 1; }\n.aq-eventos .nrdb-ui-widget { position: relative; height: 100%; }\n.ev { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; overflow-y: auto; }\n.ev li { display: grid; grid-template-columns: 62px 12px 1fr; align-items: center; column-gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--aq-fio-claro); font-size: 14.5px; line-height: 1.3; }\n.ev time { color: var(--aq-tinta-2); font-variant-numeric: tabular-nums; }\n.ev-marca { width: 10px; height: 10px; border-radius: 50%; background: #9aa7b3; }\n.ev-regra .ev-marca { background: var(--aq-azul); }\n.ev-manual .ev-marca, .ev-modo .ev-marca { background: var(--aq-ambar); border-radius: 2px; }\n.ev-falha .ev-marca { background: var(--aq-vermelho); border-radius: 0; transform: rotate(45deg) scale(0.85); }\n.ev-ok .ev-marca { background: var(--aq-verde); }\n.ev-esp32 .ev-marca { background: none; border: 2px solid #9aa7b3; }\n.ev-esp32 .ev-texto { color: var(--aq-tinta-2); }\n.ev li.ev-vazio { display: block; border: 0; color: var(--aq-tinta-2); }\n\n/* leituras */\n.lt table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; font-variant-numeric: tabular-nums; }\n.lt th { padding: 0 0 6px; border-bottom: 1px solid var(--aq-fio); text-align: left; font-size: 13.5px; font-weight: 500; color: var(--aq-tinta-2); }\n.lt td { padding: 4px 0; border-bottom: 1px solid var(--aq-fio-claro); line-height: 1.3; white-space: nowrap; }\n.lt th:nth-child(1) { width: 26%; }\n.lt th:nth-child(2) { width: 20%; }\n.lt th:nth-child(3) { width: 26%; }\n.lt th:nth-child(2), .lt td:nth-child(2),\n.lt th:nth-child(3), .lt td:nth-child(3) { text-align: right; padding-right: 7%; }\n.lt-vazio { color: var(--aq-tinta-2); }\n.lt-pe { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 0; font-size: 14px; color: var(--aq-tinta-2); }\n.lt-pe a { color: var(--aq-azul); font-weight: 500; white-space: nowrap; }\n@media (min-width: 900px) and (max-width: 1010px) {\n    .lt th:nth-child(3), .lt td:nth-child(3) { display: none; }\n    .lt th:nth-child(1) { width: 34%; }\n    .lt th:nth-child(2) { width: 30%; }\n}\n\n/* no celular o cartão da bomba tem 3 colunas; os dois botões voltam a dividir a largura */\n@media (max-width: 575px) {\n    .aq-bomba .nrdb-layout-group--grid { grid-template-columns: repeat(4, 1fr) !important; }\n    .aq-bomba .nrdb-ui-widget { grid-column-end: span 4 !important; }\n    .aq-bomba .nrdb-ui-button { grid-column-end: span 2 !important; }\n}\n\n/* página de registro */\n.aq-arquivo, .aq-arquivo * { font-family: var(--aq-fonte) !important; font-size: 14.5px !important; font-weight: 400 !important; color: var(--aq-tinta-2) !important; }\n.aq-registro .v-table { font-variant-numeric: tabular-nums; }\n.aq-registro .v-table th { height: 36px !important; font-size: 13.5px; font-weight: 500 !important; color: var(--aq-tinta-2) !important; }\n.aq-registro .v-table td { height: 32px !important; font-size: 14.5px; }\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 450,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "81534c0970d112df",
+        "type": "link in",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "name": "leitura",
+        "links": [
+            "42de97b8b3fce6b0"
+        ],
+        "x": 95,
+        "y": 1440,
+        "wires": [
+            [
+                "0aa2cbb6db7fadab"
+            ]
+        ]
+    },
+    {
+        "id": "0aa2cbb6db7fadab",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "name": "linha csv",
+        "func": "// separador ; e vírgula decimal: abre direto no Excel em português\nconst arquivo = context.get(\"arquivo\");\nconst p = msg.payload;\nconst linha = [\n    p.data,\n    p.hora,\n    p.nivel_percentual.toFixed(1).replace(\".\", \",\"),\n    p.volume_litros,\n    p.status_bomba,\n    flow.get(\"modo\") || \"AUTO\"\n].join(\";\");\n\nlet conteudo = linha;\nif (!fs.existsSync(arquivo)) {\n    // BOM no começo para o Excel não quebrar os acentos do cabeçalho\n    conteudo = \"﻿data;hora;nivel_percentual;volume_litros;status_bomba;modo\\n\" + linha;\n}\n\nconst total = context.get(\"total\") + 1;\ncontext.set(\"total\", total);\nnode.status({ text: total + \" linhas\" });\n\nmsg.gravadas = total;\nmsg.arquivo = arquivo;\nreturn [{ payload: conteudo, filename: arquivo }, msg];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "const arquivo = path.join(os.homedir(), \"aquaconnect\", \"registro_reservatorio.csv\");\ncontext.set(\"arquivo\", arquivo);\n\nlet total = 0;\nif (fs.existsSync(arquivo)) {\n    total = fs.readFileSync(arquivo, \"utf8\").split(\"\\n\").filter(l => l.trim()).length - 1;\n}\ncontext.set(\"total\", Math.max(total, 0));\n",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            },
+            {
+                "var": "path",
+                "module": "path"
+            },
+            {
+                "var": "os",
+                "module": "os"
+            }
+        ],
+        "x": 230,
+        "y": 1440,
+        "wires": [
+            [
+                "c718780baaa38d6c"
+            ],
+            [
+                "6854d2adda464ea0"
+            ]
+        ],
+        "outputLabels": [
+            "linha",
+            "leitura + total"
+        ]
+    },
+    {
+        "id": "c718780baaa38d6c",
+        "type": "file",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "name": "salva csv",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "utf8",
+        "x": 420,
+        "y": 1400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6854d2adda464ea0",
+        "type": "function",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "name": "últimas 20",
+        "func": "const p = msg.payload;\nconst lista = flow.get(\"ultimas\") || [];\nlista.unshift({\n    data: p.data,\n    hora: p.hora,\n    nivel: p.nivel_percentual.toFixed(1).replace(\".\", \",\"),\n    volume: p.volume_litros.toLocaleString(\"pt-BR\"),\n    bomba: p.status_bomba === \"ON\" ? \"ligada\" : \"desligada\",\n    modo: (flow.get(\"modo\") || \"AUTO\") === \"AUTO\" ? \"automático\" : \"manual\"\n});\nif (lista.length > 20) lista.length = 20;\nflow.set(\"ultimas\", lista);\n\nreturn [\n    { payload: { gravadas: msg.gravadas, linhas: lista.slice(0, 5) } },\n    { payload: lista.map(l => ({ \"Data\": l.data, \"Hora\": l.hora, \"Nível (%)\": l.nivel, \"Volume (L)\": l.volume, \"Bomba\": l.bomba, \"Modo\": l.modo })) },\n    { payload: msg.gravadas + \" leituras gravadas em \" + msg.arquivo }\n];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 1460,
+        "wires": [
+            [
+                "33e530cdf535b05d"
+            ],
+            [
+                "5c820e9299e43fa2"
+            ],
+            [
+                "609059e7775e7643"
+            ]
+        ],
+        "outputLabels": [
+            "resumo",
+            "tabela",
+            "arquivo"
+        ]
+    },
+    {
+        "id": "33e530cdf535b05d",
+        "type": "ui-template",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "group": "e41f6f121a1418ad",
+        "page": "",
+        "ui": "",
+        "name": "leituras no painel",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"lt\">\n    <table>\n      <thead>\n        <tr><th>Hora</th><th>Nível</th><th>Volume</th><th>Bomba</th></tr>\n      </thead>\n      <tbody>\n        <tr v-for=\"(l, i) in linhas\" :key=\"i\">\n          <td>{{ l.hora }}</td><td>{{ l.nivel }}%</td><td>{{ l.volume }} L</td><td>{{ l.bomba }}</td>\n        </tr>\n        <tr v-if=\"!linhas.length\"><td colspan=\"4\" class=\"lt-vazio\">Nenhuma leitura chegou ainda.</td></tr>\n      </tbody>\n    </table>\n    <p class=\"lt-pe\">\n      <span>{{ gravadas }} no arquivo CSV</span>\n      <a href=\"/dashboard/registro\">ver as últimas 20</a>\n    </p>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    linhas () { return this.msg?.payload?.linhas || [] },\n    gravadas () {\n      const g = this.msg?.payload?.gravadas || 0\n      return g === 1 ? '1 leitura' : g + ' leituras'\n    }\n  }\n}\n</script>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 640,
+        "y": 1420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5c820e9299e43fa2",
+        "type": "ui-table",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "group": "75b28182bf12352f",
+        "name": "tabela de leituras",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 640,
+        "y": 1460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "609059e7775e7643",
+        "type": "ui-text",
+        "z": "c34d42a9839751e9",
+        "g": "51ad917362f4abde",
+        "group": "75b28182bf12352f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "onde está o arquivo",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#51606e",
+        "wrapText": true,
+        "className": "aq-arquivo",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 650,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "dd6a3a0b1e11f82d",
+        "type": "comment",
+        "z": "344dad469ea66186",
+        "name": "clique no inject e veja a volta no debug",
+        "info": "",
+        "x": 200,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "c100711fccc38414",
+        "type": "mqtt out",
+        "z": "344dad469ea66186",
+        "name": "",
+        "topic": "aquaconnect/teste",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b15b421d9cf8163d",
+        "x": 400,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "e033be0e94a5026c",
+        "type": "inject",
+        "z": "344dad469ea66186",
+        "name": "publica teste",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "{\"origem\":\"node-red\",\"msg\":\"teste de ida e volta\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "c100711fccc38414"
+            ]
+        ]
+    },
+    {
+        "id": "ca19559dcd5d7d67",
+        "type": "debug",
+        "z": "344dad469ea66186",
+        "name": "voltou do broker",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "payload.msg",
+        "statusType": "msg",
+        "x": 420,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "fa4f86fb584f48af",
+        "type": "mqtt in",
+        "z": "344dad469ea66186",
+        "name": "",
+        "topic": "aquaconnect/teste",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "b15b421d9cf8163d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "ca19559dcd5d7d67"
+            ]
+        ]
+    },
+    {
+        "id": "707361e3c1699085",
+        "type": "debug",
+        "z": "344dad469ea66186",
+        "name": "comandos enviados",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 440,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "2a2f885b453c79ae",
+        "type": "mqtt in",
+        "z": "344dad469ea66186",
+        "name": "",
+        "topic": "aquaconnect/reservatorio/bomba/comando",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "b15b421d9cf8163d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 220,
+        "wires": [
+            [
+                "707361e3c1699085"
+            ]
+        ]
+    }
+]
