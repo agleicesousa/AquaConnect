@@ -1,6 +1,6 @@
 # AquaConnect
 
-Sistema IoT de monitoramento e controle de nível de reservatório, desenvolvido como projeto acadêmico do curso de **Análise e Desenvolvimento de Sistemas (ADS) da UNIFOR**, na disciplina de **Fundamentos de Internet das Coisas**.
+Sistema IoT de monitoramento e controle de nível de reservatório, desenvolvido como projeto acadêmico, na disciplina de **Fundamentos de Internet das Coisas**.
 
 O projeto utiliza um ESP32 com MicroPython para coletar leituras do sensor de nível, publicar os dados por MQTT e receber comandos para o acionamento da bomba. O Node-RED processa as mensagens e disponibiliza a interface de acompanhamento e controle por meio do Dashboard 2.0.
 
@@ -65,4 +65,4 @@ Os arquivos necessários à simulação estão em `esp32/`. O firmware MicroPyth
 
 ## Contexto acadêmico
 
-Projeto desenvolvido para fins educacionais no curso de Análise e Desenvolvimento de Sistemas (ADS) da UNIFOR.
+Projeto desenvolvido para fins educacionais da UNIFOR.
